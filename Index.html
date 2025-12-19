@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>The Liberator</title>
+    <link rel="shortcut icon" href="favicons/Quasar.ico" type="image/x-icon">
+    <style>
+        .h1 {
+          color:#FFFFFF;
+        }
+
+
+        :root {
+            --body-bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --search-bg-color: #333;
+            --search-focus-shadow: rgba(100, 100, 255, 0.5);
+            --button-bg-color: #646cff;
+            --button-hover-bg-color: #535ceb;
+            --iframe-shadow: rgba(0, 0, 0, 0.5);
+            --glitch-color1: rgba(255, 0, 0, .75);
+            --glitch-color2: rgba(0, 255, 0, .75);
+            --glitch-color3: rgba(0, 0, 255, .75);
+        }
+
+        .light-theme {
+            --body-bg-color: #f0f0f0;
+            --text-color: #1a1a1a;
+            --search-bg-color: #ccc;
+            --search-focus-shadow: rgba(100, 100, 255, 0.5);
+            --button-bg-color: #444;
+            --button-hover-bg-color: #222;
+            --iframe-shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        .hacker-theme {
+            --body-bg-color: #000;
+            --text-color: #0f0;
+            --search-bg-color: #111;
+            --search-focus-shadow: rgba(0, 255, 0, 0.5);
+            --button-bg-color: #0a0;
+            --button-hover-bg-color: #080;
+            --iframe-shadow: rgba(255, 255, 255, 0.2);
+            --glitch-color1: rgba(255, 255, 255, .75);
+            --glitch-color2: rgba(255, 255, 255, .75);
+            --glitch-color3: rgba(255, 255, 255, .75);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--body-bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+        }
+
+        .main-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .fullscreen .controls {
+            display: none;
+        }
+
+        .fullscreen .iframe-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            margin: 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: var(--search-bg-color);
+            border-radius: 25px;
+            padding: 5px 15px;
+            margin-bottom: 20px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .search-container:focus-within {
+            box-shadow: 0 4px 15px var(--search-focus-shadow);
+        }
+
+        .search-container input[type="url"] {
+            background: transparent;
+            border: none;
+            flex-grow: 1;
+            padding: 10px;
+            font-size: 1em;
+            color: var(--text-color);
+        }
+
+        .search-container input[type="url"]:focus {
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: #aaa;
+        }
+
+        .search-container .icon {
+            color: var(--text-color);
+            margin-right: 10px;
+        }
+
+        .styled-button {
+            padding: 12px 25px;
+            font-size: 1em;
+            color: white;
+            background-color: var(--button-bg-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .styled-button:hover {
+            background-color: var(--button-hover-bg-color);
+        }
+
+        .iframe-container {
+            flex-grow: 1;
+            width: 90%;
+            height: 90%;
+            margin-top: 20px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px var(--iframe-shadow);
+            transition: all 0.5s ease-in-out;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .changing-colors {
+            font-size: 47px;
+            font-family: 'Monoton', cursive;
+            padding: 10px;
+            letter-spacing: 10px;
+            text-align: center;
+            animation: change 3s linear infinite;
+        }
+
+        @keyframes change {
+            0% { color: red; }
+            10% { color: blue; }
+            20% { color: teal; }
+            30% { color: yellow; }
+            40% { color: pink; }
+            50% { color: cyan; }
+            60% { color: lime; }
+            70% { color: green; }
+            100% { color: indigo; }
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .glitch span{
+          font-size: 5rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          position: relative;
+          text-align: center;
+          text-shadow:
+            0.05em 0 0 var(--glitch-color1),
+            -0.025em -.05em 0 var(--glitch-color2),
+            0.025em 0.05em 0 var(--glitch-color3);
+            animation: glitch 500ms infinite;
+        }
+
+        .glitch span {
+          position:absolute;
+          top: 0;
+          left: 0;
+        }
+
+        .glitch span:first-child {
+          animation: glitch 650ms infinite;
+        }
+
+         .glitch span:last-child {
+          animation: glitch 375ms infinite;
+        }
+
+        @keyframes glitch {
+          0% {
+            text-shadow:0.05em 0 0 var(--glitch-color1),
+            -0.05em -0.025em 0 var(--glitch-color2),
+            -0.025em 0.05em 0 var(--glitch-color3);
+          }
+          14% {
+            text-shadow:0.05em 0 0 var(--glitch-color1),
+            -0.05em -0.025em 0 var(--glitch-color2),
+            -0.025em 0.05em 0 var(--glitch-color3);
+          }
+          15% {
+            text-shadow:-0.05em -0.025 0 var(--glitch-color1),
+            0.025em 0.025em 0 var(--glitch-color2),
+            -0.05em -0.05em 0 var(--glitch-color3);
+          }
+          49% {
+            text-shadow:-0.05em -0.025 0 var(--glitch-color1),
+            0.025em 0.025em 0 var(--glitch-color2),
+            -0.05em -0.05em 0 var(--glitch-color3);
+          }
+          50% {
+            text-shadow:0.025em 0.05 0 var(--glitch-color1),
+            0.05em 0.025em 0 var(--glitch-color2),
+            -0.05em -0.05em 0 var(--glitch-color3);
+          }
+          99% {
+            text-shadow:0.025em 0.05 0 var(--glitch-color1),
+            0.05em 0.025em 0 var(--glitch-color2),
+            -0.05em -0.05em 0 var(--glitch-color3);
+          }
+          100% {
+            text-shadow:0.05em 0 0 var(--glitch-color1),
+            -0.025em -.025em 0 var(--glitch-color2),
+            -0.025em -0.05em 0 var(--glitch-color3);
+          }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: var(--body-bg-color);
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: all 0.5s ease-in-out;
+        }
+        .close-button {
+            color: var(--text-color);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #ccc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+        @import url('https://fonts.googleapis.com/css2?family=Monoton&display=swap');
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="main-container">
+        <div class="controls">
+            <ul class="changing-colors">
+                <li style="font-size: 1.8em; padding: 8px;">The best game browser ever</li>
+            </ul>
+            <ul class="glitch">
+                <li>
+                  <span>     ǤȺMɆɌ'S ק๏гՇคɭ...</span>
+                  <span>     ǤȺMɆɌ'S ק๏гՇคɭ...</span>
+                  <span>     ǤȺMɆɌ'S ק๏гՇคɭ...</span>
+                </li>
+            </ul>
+            <br>
+            <br>
+
+
+            <h1 style="color:#FFFFFF font-size: 1.8em; padding: 8px;">Press Ctrl+⟳ to Go back</h1>
+
+
+            <select id="game-links">
+              <option value=" ">Good links</option>
+              <option value=" ">For BSS and Karlson click fullscreen.</option>
+              <option value="https://dddatt.github.io/Karlson-3D/afterChristmas.html">Karlson</option>
+              <option value="https://deadshot.io">Deadshot.io</option>
+              <option value="https://dddatt.github.io/bss/">BSS</option>
+              <option value="https://eaglercraft-unblocked.neocities.org/112/">Minecraft</option>
+              <option value="https://aniwatchtv.to/home">Anime</option>
+              <option value="https://www.stumbleguys.com/play">Stumble guys</option>
+              <option value="https://www.numuki.com/game/raft-wars/">Raft Wars (Peak nostalgia)</option>
+              <option value="https://raft-wars.com">New raft wars (less nostalgia)</option>
+              <option value="https://ragdollarchers.com">Ragdoll Archers</option>
+              <option value="https://apply.hsdjefferson.org">More Games (It has Youtube)</option>
+              <option value="https://z.axsetubal.pt/"> Z-kit (It Has Hollow Knight)</option>
+
+            </select>
+            <p style="color: var(--text-color);">Type the game URL below</p>
+
+            <div class="search-container">
+                <i class="fas fa-search icon"></i>
+                <input type="url" id="website_url" value="" placeholder="https://www.example.com" size="50">
+            </div>
+
+            <div class="controls-row">
+                <button class="styled-button" onclick="loadWebsite()">Load Website</button>
+                <button class="styled-button" id="fullscreen_button" onclick="toggleFullscreen()">Toggle Fullscreen</button>
+                <button class="styled-button" onclick="toggleSettings()">Settings</button>
+            </div>
+        </div>
+
+        <div class="iframe-container">
+            <iframe id="game_iframe" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="toggleSettings()">&times;</span>
+            <h2>Settings</h2>
+            <hr>
+            <label for="theme-select">Choose Theme:</label>
+            <select id="theme-select" onchange="setTheme(this.value)">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="hacker">Hacker</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('game-links').addEventListener('change', function() {
+            const url = this.value;
+            if (url && url !== 'Good Game links') {
+                document.getElementById('website_url').value = url;
+            }
+        });
+
+        function loadWebsite() {
+            const url = document.getElementById('website_url').value;
+            const iframe = document.getElementById('game_iframe');
+            if (url) {
+                iframe.src = url;
+            }
+        }
+
+        function toggleFullscreen() {
+            const container = document.querySelector('.main-container');
+            container.classList.toggle('fullscreen');
+        }
+
+        function toggleSettings() {
+            const modal = document.getElementById('settingsModal');
+            modal.style.display = modal.style.display === "block" ? "none" : "block";
+        }
+
+        function setTheme(themeName) {
+            document.body.className = `${themeName}-theme`;
+            localStorage.setItem('theme', themeName);
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.getElementById('theme-select').value = savedTheme;
+            setTheme(savedTheme);
+        }
+
+        window.onload = loadTheme;
+    </script>
+</body>
+</html>
